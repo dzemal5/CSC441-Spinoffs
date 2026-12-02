@@ -270,6 +270,13 @@ nav a:hover {
     color: var(--text-muted);
     font-size: 0.95rem;
     margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+.detail-media-type {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0;
     margin-bottom: 1rem;
 }
 

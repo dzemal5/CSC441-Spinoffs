@@ -44,6 +44,13 @@ function renderItem(item) {
     detailsView.appendChild(releaseYear);
   }
 
+  if (item.media_type) {
+    const mediaType = document.createElement("p");
+    mediaType.className = "detail-media-type";
+    mediaType.textContent = "Media Type: " + item.media_type;
+    detailsView.appendChild(mediaType);
+  }
+
   if (item.description) {
     const description = document.createElement("p");
     description.className = "detail-description";
