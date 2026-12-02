@@ -18,7 +18,8 @@ class MovieTvViewModel : ViewModel() {
                 error.value = null
                 items.value = repository.getItems()
             } catch (e: Exception) {
-                error.value = e.message ?: "Failed to load items"
+                items.value = emptyList()
+                error.value = "Failed to load items"
             }
         }
     }

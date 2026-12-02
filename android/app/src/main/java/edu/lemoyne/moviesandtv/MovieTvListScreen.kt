@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -19,11 +20,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 
 @Composable
 fun ListScreen(
     items: List<MovieTvItem>,
+    error: String?,
+    onRefreshMovie: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -57,6 +60,18 @@ fun ListScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        TextButton(onClick = onRefreshMovie) {
+            Text("Refresh Items")
+        }
+
+        if (error != null) {
+            Text(
+                text = error,
+                color = MaterialTheme.colorScheme.error,
+                fontSize = 16.sp
+            )
+        }
+
         LazyColumn {
             items(items) { item ->
                 Card(
@@ -86,19 +101,12 @@ fun ListScreen(
                             fontSize = 16.sp
                         )
 
-                        Text(
-                            text = item.category,
-                            fontSize = 16.sp
-                        )
-
-                        Text(
-                            text = item.release_year.toString(),
-                            fontSize = 16.sp
-                        )
                     }
                 }
             }
         }
+
+
 
 
     }

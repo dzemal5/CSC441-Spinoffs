@@ -4,8 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,26 +30,20 @@ class MainActivity : ComponentActivity() {
                     movieViewModel.refresh()
                 }
 
-                Scaffold(
-                    modifier = Modifier.fillMaxSize()
-                ) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
-                    if (movieViewModel.error.value != null) {
-                        Text(
-                            text = movieViewModel.error.value.orEmpty(),
-                            modifier = Modifier.padding(innerPadding)
-                        )
-                    } else {
-                        ListScreen(
-                            items = movieViewModel.items.value,
-                            modifier = Modifier.padding(innerPadding)
-                        )
-                    }
+                    ListScreen(
+                        items = movieViewModel.items.value,
+                        error = movieViewModel.error.value,
+                        onRefreshMovie = movieViewModel::refresh,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
                 }
             }
         }
     }
-}
+
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
