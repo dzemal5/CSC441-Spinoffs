@@ -1,5 +1,5 @@
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
 }
 
 :root {
@@ -216,4 +216,72 @@ nav a:hover {
     text-align: left;
     overflow: hidden;
     cursor: pointer;
+}
+
+#details-status {
+    color: var(--text-muted);
+    margin: 0.5rem 0;
+}
+
+#details-status.error {
+    color: var(--error);
+    font-weight: 600;
+}
+
+#details-view {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 1.5rem auto 0;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: var(--background);
+    border: 1px solid var(--border);
+}
+
+#details-view:empty {
+    display: none;
+}
+
+#details-view .detail-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 1.25rem 0;
+    border-radius: 8px;
+    margin-bottom: .5rem;
+}
+
+#details-view h1 {
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+}
+
+.detail-category {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+.detail-release-year {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+.detail-media-type {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.detail-description {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin-bottom: 0;
 }
