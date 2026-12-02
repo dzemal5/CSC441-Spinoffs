@@ -61,7 +61,7 @@ function renderItem(item) {
 
 async function loadItemDetails() {
   if (!itemId) {
-    setStatus("No item ID proviced in the URL.", true);
+    setStatus("No item ID provided in the URL.", true);
     return;
   }
 
